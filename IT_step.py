@@ -45,7 +45,7 @@ class Cat(Pet):
         Pet.__init__(self, name, satiety, energy)
 
     def play(self, activity_level):
-        if self.energy < 60:
+        if self.satiety > 60:
             self.energy -= 2 * activity_level
             self.satiety -= activity_level
 
