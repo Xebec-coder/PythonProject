@@ -33,15 +33,21 @@ class Transport:
 # хочуть вийти в даному місці(виводить їхню загальну
 # кількість) та викликає батьківський метод move()
 
-class Bus:
-    def __init__(self, passengers: list[Passenger], capacity):
-        self.passengers=passengers
-        self.capacity=capacity
+class Bus(Transport):
+    def init(self, passengers: list[Passenger], capacity, speed):
+        super().init(speed)
+        self.passengers = passengers
+        self.capacity = capacity
 
-    def board_passengers(self, passenger):
-        if len(self.passengers) < 30:
+    def board_passenger(self, passenger):
+        if len(self.passengers) < self.capacity:
             self.passengers.append(passenger)
         else:
-            print("Більше немає місць")
+            print("Більше немає місць!")
 
     def move(self, destination, distance):
+        exiting = [p for p in self.passengers if p.destination == destination]
+        self.passengers = [p for p in self.passengers if p.destination != destination]
+        print(f"Вийшло {len(exiting)} пасажирів у {destination}.")
+        super().move(destination, distance)
+
