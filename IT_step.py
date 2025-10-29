@@ -40,10 +40,15 @@ class Project:
         self.tasks = tasks
 
     def do_task(self):
-        pass
+        current_task = self.tasks.pop()
+        subtasks = current_task.do()
+        if subtasks:
+            for sub in subtasks:
+                self.tasks.append(sub)
 
     def is_finished(self):
         if not self.tasks:
+            print("Усі завдання виканано!")
             return True
         else:
             return False
@@ -102,7 +107,7 @@ task.subtasks[2].subtasks[0].subtasks = [
     Task('Пошук актриси на роль головної героїні')
 ]
 
-project = Project(task)
+project = Project([task])
 
 while not project.is_finished():
     project.do_task()
