@@ -165,5 +165,6 @@ page4 = WebPage("Contact", "Email us at info@worshipschool.ua", "2025-10-28")
 webpages = [page1, page2, page3, page4]
 
 website = WebSite("Emiksite", "www.emiksite.com", webpages)
+website.info()
 website.delete_webpage(page1)
 website.info()
