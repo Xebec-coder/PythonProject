@@ -1,99 +1,99 @@
 #1
 # Напишіть програму, яка приймає два цілих числа від
 # користувача і виводить суму діапазону чисел між ними.
-#
-# user_number_1 = int(input("Enter a first number: "))
-# user_number_2 = int(input("Enter a second number: "))
-#
-# total = 0
-#
-# if user_number_1 < user_number_2:
-#     for num in range(user_number_1, user_number_2 + 1):
-#         total += num
-#
-# else:
-#     for num in range(user_number_2, user_number_1 + 1):
-#         total += num
-#
-# print(total)
+
+user_number_1 = int(input("Enter a first number: "))
+user_number_2 = int(input("Enter a second number: "))
+
+total = 0
+
+if user_number_1 < user_number_2:
+    for num in range(user_number_1, user_number_2 + 1):
+        total += num
+
+else:
+    for num in range(user_number_2, user_number_1 + 1):
+        total += num
+
+print(total)
 
 # 2. Напишіть програму, для знаходження суми всіх парних
 # чисел від 1 до 100.
-# total = 0
-# for num in range(1, 101):
-#     if num % 2 == 0:
-#         print(num)
-#         total += num
-#
-# print(total)
+total = 0
+for num in range(1, 101):
+    if num % 2 == 0:
+        print(num)
+        total += num
+
+print(total)
 
 # 3. Напишіть програму, яка приймає рядок від користувача і
 # виводить кожну літеру рядка на окремому рядку.
-#
-# user_str = input("Enter a word: ")
-#
-# for sym in user_str:
-#     print(sym)
+
+user_str = input("Enter a word: ")
+
+for sym in user_str:
+    print(sym)
 
 # 4. Напишіть програму, яка створює список цілих чисел та
 # виводить новий список, який містить лише парні числа з
 # вихідного списку.
 
-# nums_1 = [1, 2, 3, 4, 5]
-# nums_2 = []
-#
-# for num in nums_1:
-#     if num % 2 == 0:
-#         nums_2.append(num)
-#
-# print(nums_2)
+nums_1 = [1, 2, 3, 4, 5]
+nums_2 = []
+
+for num in nums_1:
+    if num % 2 == 0:
+        nums_2.append(num)
+
+print(nums_2)
 
 # 5. Напишіть функцію, яка приймає список рядків від
 # користувача і повертає новий список, що містить лише
 # рядки, що починаються з великої літери.
 
-# def only_big_star_words(words):
-#     new_words = []
-#     for word in words:
-#         if word[0].isupper():
-#             new_words.append(word)
-#
-#     return new_words
-#
-#
-# words = ["apple", "Banana", "cherry", "Dog", "elephant", "Fox", "grape", "House"]
-#
-# new_words = only_big_star_words(words)
-#
-# print(new_words)
+def only_big_star_words(words):
+    new_words = []
+    for word in words:
+        if word[0].isupper():
+            new_words.append(word)
+
+    return new_words
+
+
+words = ["apple", "Banana", "cherry", "Dog", "elephant", "Fox", "grape", "House"]
+
+new_words = only_big_star_words(words)
+
+print(new_words)
 
 # 6. Напишіть функцію, яка приймає список рядків від
 # користувача і повертає новий список, що містить лише
 # рядки, які містять слово "Python".
-#
-# def words_with_python(words):
-#     py_words = []
-#     for word in words:
-#         if 'Python' in word:
-#             py_words.append(word)
-#
-#     return py_words
-#
-#
-# words = [
-#     "ILovePython",
-#     "JavaScript",
-#     "Pythonista",
-#     "Rust",
-#     "LearnPython",
-#     "GoLang",
-#     "BestPythonCourse",
-#     "HTML",
-#     "CSS"]
-#
-# new_words = words_with_python(words)
-#
-# print(new_words)
+
+def words_with_python(words):
+    py_words = []
+    for word in words:
+        if 'Python' in word:
+            py_words.append(word)
+
+    return py_words
+
+
+words = [
+    "ILovePython",
+    "JavaScript",
+    "Pythonista",
+    "Rust",
+    "LearnPython",
+    "GoLang",
+    "BestPythonCourse",
+    "HTML",
+    "CSS"]
+
+new_words = words_with_python(words)
+
+print(new_words)
 
 #Частина 2
 
@@ -112,6 +112,7 @@ class WebSite:
         self.url = url
         self.webpages = webpages
 
+
     def delete_webpage(self, webpage):
         if isinstance(webpage, WebPage):
             if webpage in self.webpages:
@@ -128,6 +129,7 @@ class WebSite:
                 print(f"Сторінка {webpage} було додано до сайту")
         else:
             print("Помилка: додати можна лише об’єкт WebPage.")
+
 
     def info(self):
         print(f"Назва сайту:"
